@@ -1,0 +1,56 @@
+<div class="container">
+  @if (loan.id) {
+  <h1>Modificar juego</h1>
+  } @else {
+  <h1>Crear juego</h1>
+  }
+
+  <form>
+    <mat-form-field>
+      <mat-label>Identificador</mat-label>
+      <input type="text" matInput placeholder="Identificador" [(ngModel)]="loan.id" name="id" disabled>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Título</mat-label>
+      <mat-select disableRipple [(ngModel)]="loan.game" name="game" required>
+        @for (game of games; track game.id) {
+        <mat-option [value]="game">{{game.title}}</mat-option>
+        }
+      </mat-select>
+      <mat-error>El Título no puede estar vacío</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Nombre</mat-label>
+      <mat-select disableRipple [(ngModel)]="loan.client" name="client" required>
+        @for (client of clients; track client.id) {
+        <mat-option [value]="client">{{client.name}}</mat-option>
+        }
+      </mat-select>
+      <mat-error>El Nombre no puede estar vacío</mat-error>
+    </mat-form-field>
+
+
+    <mat-form-field>
+      <mat-label>Fecha del préstamo</mat-label>
+      <input matInput [matDatepicker]="startPicker" [(ngModel)]="loan.startDate" name="startDate" required>
+      <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+      <mat-datepicker #startPicker></mat-datepicker>
+      <mat-error>La fecha del préstamo es obligatoria</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Fecha de devolución</mat-label>
+      <input matInput [matDatepicker]="endPicker" [(ngModel)]="loan.endDate" name="endDate" required>
+      <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+      <mat-datepicker #endPicker [dateClass]="dateClass"></mat-datepicker>
+      <mat-error>La fecha de devolución es obligatoria</mat-error>
+    </mat-form-field>
+  </form>
+
+  <div class="buttons">
+    <button mat-stroked-button (click)="onClose()">Cerrar</button>
+    <button mat-flat-button color="primary" (click)="onSave()">Guardar</button>
+  </div>
+</div>

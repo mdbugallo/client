@@ -1,0 +1,25 @@
+.container {
+  min-width: 350px;
+  max-width: 500px;
+  padding: 20px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .buttons {
+    text-align: right;
+
+    button {
+      margin-left: 10px;
+    }
+  }
+}
+
+
+::ng-deep .mat-calendar-body-cell.valid-range .mat-calendar-body-cell-content {
+  background-color: rgba(233, 30, 99, 0.18) !important;
+  border-radius: 50%;
+}
